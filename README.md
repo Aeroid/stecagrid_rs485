@@ -93,12 +93,52 @@ inverters:
 > accepted; they are treated as a single inverter at id=1.
 
 ### Running
-
+#### Python
 ```bash
 python3 steca_mqtt.py
 python3 steca_mqtt.py -v                        # verbose output
 python3 steca_mqtt.py -v -c /etc/steca/config.yaml
 ```
+#### Docker
+```sh
+$ docker run --rm ghcr.io/aeroid/stecagrid_rs485 --help
+usage: steca_mqtt.py [-h] [-v] [-c CONFIG]
+
+MQTT bridge for StecaGrid 3600 RS485
+
+options:
+  -h, --help           show this help message and exit
+  -v, --verbose        Enable verbose output
+  -c, --config CONFIG  Config file (default: config.yaml)
+```
+
+#### Compose
+```sh
+$ docker compose run --rm stecagrid_rs485 --help
+```
+
+`compose.yml`:
+```yaml
+services:
+  stecagrid_rs485:
+    image: ghcr.io/aeroid/stecagrid_rs485
+    container_name: stecagrid_rs485
+    init: true
+    restart: unless-stopped
+    devices:
+      - "/dev/ttyS0:/dev/ttyS0"
+    volumes:
+      - "./config.yaml:/opt/stecagrid_rs485/config.yaml:ro"
+      - "./custom-ca.crt:/opt/stecagrid_rs485/custom-ca.crt:ro"
+```
+
+`config.yaml`:
+```yaml
+…
+mqtt_tls_ca: /opt/stecagrid_rs485/custom-ca.crt
+…
+```
+
 
 ### MQTT topics (per inverter)
 
