@@ -17,6 +17,8 @@ for user-facing documentation.
 - `StecaRS485protocol.py`, `steca_crc.py`: protocol implementation with CRC1 + CRC2.
 - `steca_setpoint.py`: power-limit setpoint control.
 - `steca_sniffer.py`: passive RS485 sniffer for bus analysis.
+- `steca_fake_inverter.py`: experimental inverter emulator (answers SEM requests with recorded
+  frames); hard-coded port and ID, early 2024 code, not maintained.
 - `StecaGridController.py`: CLI to read/write data; `--discover` / `--full-scan` to find inverters, then query by `--id`.
 - `Steca3600_dsmr.py`: legacy read-out script, not actively maintained; use `steca_mqtt.py` instead.
 - `config.yaml`: broker settings and one `inverters:` section per RS485 address.

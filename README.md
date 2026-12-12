@@ -516,6 +516,22 @@ python3 steca_sniffer.py --port /dev/ttyUSB0 --no-log
   → event_log(p1): 74 total, 20 entries
 ```
 
+## steca_fake_inverter.py — Inverter Emulator (experimental)
+
+Early test tool (Feb 2024): pretends to be inverter `0x01` on the RS485 bus and answers
+requests from the SEM (`0x7b`) with recorded frames, so the bus side can be tested
+without a real inverter.
+
+Answers: Nominal Power, Panel Power/Voltage/Current, AC Power, Daily Yield (`0x40`),
+Total Yield, Time, `0x08` and Serial (`0x64`). All other frames are only decoded and printed.
+
+Port (`/dev/ttyS0`, 38400 baud) and device ID are hard-coded. Set `PLAYBACK = True` to
+replay the recorded frames at the end of the file instead of opening the port.
+
+```bash
+python3 steca_fake_inverter.py
+```
+
 ---
 
 ## Based on Versions
