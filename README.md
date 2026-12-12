@@ -42,6 +42,24 @@ ha_discovery: false
 ha_discovery_prefix: homeassistant
 ```
 
+#### MQTT over TLS (MQTTS)
+
+Optional keys for a broker with TLS:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `mqtt_broker_port` | `1883`, or `8883` with TLS | Port of the MQTT broker |
+| `mqtt_tls` | `true` if `mqtt_tls_ca` is set, otherwise `false` | Enables MQTT over TLS. An explicit `false` disables TLS even if `mqtt_tls_ca` is set. |
+| `mqtt_tls_ca` | – | Path to a custom CA certificate file. Without it, the system CA certificates are used (usually in `/etc/ssl/certs`). |
+
+The broker certificate is always verified against the CA. Without any of these keys, the service connects unencrypted on port 1883 as before.
+
+```yaml
+mqtt_broker_address: 'broker.example.org'
+mqtt_tls: true
+# mqtt_tls_ca: /path/to/custom-ca.crt   # only for a private CA
+```
+
 #### Inverter sections
 
 Each inverter on the RS485 bus gets its own entry under `inverters:`.

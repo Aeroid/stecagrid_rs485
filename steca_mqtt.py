@@ -303,7 +303,9 @@ class StecaMqttService:
     # ── MQTT connect loop ─────────────────────────────────────────────────────
     def _connect_mqtt(self):
         mqtt_default_port = 1883
-        if self._cfg.get("mqtt_tls", False) or "mqtt_tls_ca" in self._cfg:
+        # An explicit mqtt_tls setting wins; if it is absent, a CA file enables TLS.
+        use_tls = self._cfg.get("mqtt_tls", "mqtt_tls_ca" in self._cfg)
+        if use_tls:
             mqtt_default_port = 8883
             if "mqtt_tls_ca" in self._cfg:
                 self._mqtt.tls_set(self._cfg["mqtt_tls_ca"])

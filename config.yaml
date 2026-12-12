@@ -7,6 +7,8 @@
 # mqtt_username       – Username for MQTT login (optional)
 # mqtt_password       – Password for MQTT login (optional)
 # mqtt_tls            – <true> enables MQTT-over-TLS (MQTTS, Port 8883) (optional)
+#                         Default: true if mqtt_tls_ca is set, otherwise false.
+#                         An explicit <false> disables TLS even if mqtt_tls_ca is set.
 # mqtt_tls_ca         – Path to a custom CA certificate file (optional)
 #                         If TLS is enabled without a custom CA,
 #                         system certificates (usually in /etc/ssl/certs) are used
